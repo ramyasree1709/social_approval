@@ -19,111 +19,251 @@ if(!$result){
 <title>History</title>
 
 <style>
+
+*{
+box-sizing:border-box;
+}
+
 body{
 margin:0;
-font-family:Arial;
+font-family:'Segoe UI', Arial, sans-serif;
 text-align:center;
-background:#f2f2f2;
+background:#0a0e1a;
+min-height:100vh;
+padding:50px 0 50px;
 }
 
-.header{
-background:#494D5F;
-color:white;
-padding:20px;
-font-size:28px;
+/* ==========================================
+   MAIN DARK PANEL
+   ========================================== */
+
+.panel{
+width:92%;
+max-width:1100px;
+margin:0 auto;
+background:#2f2b5a;
+border-radius:24px;
+padding:32px;
+box-shadow:0 14px 36px rgba(0,0,0,0.4);
+text-align:left;
 }
 
-table{
-width:90%;
-margin:40px auto;
-border-collapse:collapse;
-background:white;
-box-shadow:0 0 10px gray;
+.panel-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:16px;
+margin-bottom:24px;
 }
 
-th,td{
-padding:12px;
-border:1px solid #ccc;
+.page-label{
+font-size:15px;
+font-weight:700;
+letter-spacing:3px;
+color:#f5a623;
+margin-bottom:8px;
 }
 
-th{
-background:#8458B3;
-color:white;
+.panel h2{
+margin:0;
+font-size:38px;
+font-weight:700;
+color:#fff;
 }
+
+.back{
+display:inline-block;
+padding:13px 24px;
+background:#fff;
+color:#2f2b5a;
+text-decoration:none;
+border-radius:12px;
+font-size:16px;
+font-weight:600;
+white-space:nowrap;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+transition:transform 0.2s ease;
+}
+
+.back:hover{
+transform:translateY(-2px);
+}
+
+/* ==========================================
+   POST CARDS
+   ========================================== */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fill, minmax(330px, 1fr));
+gap:18px;
+}
+
+.card{
+position:relative;
+display:flex;
+align-items:flex-start;
+gap:18px;
+background:#fff;
+border-radius:16px;
+padding:18px 20px 18px 28px;
+overflow:hidden;
+box-shadow:0 6px 16px rgba(0,0,0,0.25);
+}
+
+.card::before{
+content:"";
+position:absolute;
+left:0;
+top:0;
+bottom:0;
+width:8px;
+background:#f5a623;
+}
+
+.card.is-accepted::before{background:#22b36b;}
+.card.is-rejected::before{background:#e5484d;}
+
+/* ==========================================
+   IMAGE BOX
+   ========================================== */
 
 .image-box{
 position:relative;
-display:inline-block;
+display:block;
+flex-shrink:0;
+width:100px;
+height:100px;
+border-radius:12px;
+background:#fff1d6;
 }
 
 .image-box img{
 width:100px;
 height:100px;
+border-radius:12px;
 object-fit:cover;
-border-radius:8px;
+display:block;
+transition:transform 0.2s ease;
+}
+
+.image-box:hover img{
+transform:scale(1.04);
 }
 
 /* stacked icon overlay */
 .multi-icon{
 position:absolute;
-top:5px;
-right:5px;
-background:rgba(0,0,0,0.6);
-color:white;
-padding:2px 6px;
-font-size:12px;
-border-radius:5px;
+bottom:-6px;
+right:-8px;
+background:#2f2b5a;
+color:#fff;
+padding:3px 9px;
+font-size:13px;
+border-radius:8px;
+font-weight:bold;
 }
 
+.card-info{
+min-width:0;
+flex:1;
+}
+
+.dept{
+font-size:12px;
+font-weight:700;
+letter-spacing:1.2px;
+color:#9a8fc4;
+text-transform:uppercase;
+margin-bottom:5px;
+}
+
+.content{
+font-size:19px;
+font-weight:700;
+color:#2f2b5a;
+margin-bottom:12px;
+line-height:1.3;
+word-wrap:break-word;
+}
+
+/* ==========================================
+   STATUS BADGES
+   ========================================== */
+
 .accepted{
-background:green;
-color:white;
-padding:6px 12px;
-border-radius:6px;
+background:#dff6ea;
+color:#157347;
+padding:6px 15px;
+border-radius:20px;
+font-weight:700;
+font-size:14px;
+display:inline-block;
 }
 
 .rejected{
-background:red;
-color:white;
-padding:6px 12px;
-border-radius:6px;
+background:#fde4e5;
+color:#b3262b;
+padding:6px 15px;
+border-radius:20px;
+border:none;
 cursor:pointer;
+font-weight:700;
+font-size:14px;
+font-family:inherit;
+transition:transform 0.2s ease;
+}
+
+.rejected:hover{
+transform:translateY(-2px);
 }
 
 .pending{
-background:orange;
-color:white;
-padding:6px 12px;
-border-radius:6px;
+background:#fff1d6;
+color:#a8741a;
+padding:6px 15px;
+border-radius:20px;
+font-weight:700;
+font-size:14px;
+display:inline-block;
 }
 
 .reason{
 display:none;
-margin-top:8px;
-color:black;
-font-weight:bold;
+margin-top:10px;
+background:#fde4e5;
+color:#7a1d21;
+border-radius:10px;
+padding:10px 12px;
+font-weight:600;
+font-size:14px;
+line-height:1.4;
+word-wrap:break-word;
 }
 
-.back{
-width:300px;
-margin-top:40px;
-padding:20px 20px;
-background: #b51f1f;
-color:white;
-border:none;
-border-radius:6px;
-cursor:pointer;
+.empty{
+color:#c9c4ea;
+font-size:17px;
+padding:20px 0;
 }
+
+@media(max-width:600px){
+.panel{padding:20px;}
+.panel h2{font-size:30px;}
+.panel-top{flex-direction:column;align-items:flex-start;}
+.cards{grid-template-columns:1fr;}
+}
+
 </style>
 
 <script>
 function showReason(id){
 var r = document.getElementById("reason"+id);
 
-if(r.style.display==="none"){
-r.style.display="block";
-}else{
+if(r.style.display==="block"){
 r.style.display="none";
+}else{
+r.style.display="block";
 }
 }
 </script>
@@ -132,31 +272,36 @@ r.style.display="none";
 
 <body>
 
-<div class="header">History</div>
+<div class="panel">
 
-<table>
+<div class="panel-top">
 
-<tr>
-<th>Image</th>
-<th>Content</th>
-<th>Status</th>
-</tr>
+<div>
+<div class="page-label">POST MANAGEMENT</div>
+<h2>History</h2>
+</div>
+
+<a href="hod_dashboard.php" class="back">Back to Dashboard</a>
+
+</div>
+
+<div class="cards">
 
 <?php while($row=mysqli_fetch_assoc($result)){ ?>
-
-<tr>
-
-<td>
 
 <?php
 $images = explode(",", $row['image']);
 $first = trim($images[0]);
 $count = count($images);
+
+$cardClass = "";
+if($row['status']=="Accepted"){ $cardClass = "is-accepted"; }
+elseif($row['status']=="Rejected"){ $cardClass = "is-rejected"; }
 ?>
 
-<a href="view_history_post.php?id=<?php echo $row['id']; ?>">
+<div class="card <?php echo $cardClass; ?>">
 
-<div class="image-box">
+<a href="view_history_post.php?id=<?php echo $row['id']; ?>" class="image-box">
 
 <img src="uploads/<?php echo $first; ?>">
 
@@ -164,15 +309,13 @@ $count = count($images);
 <div class="multi-icon">📷 <?php echo $count; ?></div>
 <?php } ?>
 
-</div>
-
 </a>
 
-</td>
+<div class="card-info">
 
-<td><?php echo $row['content']; ?></td>
+<div class="dept"><?php echo $row['department']; ?></div>
 
-<td>
+<div class="content"><?php echo $row['content']; ?></div>
 
 <?php if($row['status']=="Accepted"){ ?>
 
@@ -197,18 +340,15 @@ Reason:
 
 <?php } ?>
 
-</td>
+</div>
 
-</tr>
+</div>
 
 <?php } ?>
 
-</table>
+</div>
 
-<a href="hod_dashboard.php">
-<button class="back">Back to Dashboard</button>
-</a>
-<br><br>
+</div>
 
 </body>
 </html>

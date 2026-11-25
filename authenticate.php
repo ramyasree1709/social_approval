@@ -28,6 +28,8 @@ if($result && mysqli_num_rows($result) == 1){
     exit();
 
 } else {
-    echo "Invalid login!";
+    // wrong username or password: go back to the login page and show the error there
+    header("Location: login.php?error=1");
+    exit();
 }
 ?>
